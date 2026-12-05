@@ -59,8 +59,6 @@ Please produce three things in your `RESPONSE.md`:
 ## Part B: React Image Commenting (Coding Task)
 
 
-# Part B: Image Commenting Canvas
-
 A real-time collaborative image commenting application built with React, Next.js, TypeScript, and Liveblocks.
 
 The application allows users to add comments directly to an image, discuss them through threaded replies, and collaborate with other users in real time. Users can also pan and zoom the canvas while keeping comments anchored to their original positions.
