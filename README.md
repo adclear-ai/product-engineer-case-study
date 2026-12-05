@@ -143,7 +143,7 @@ Add your Liveblocks secret key:
 LIVEBLOCKS_SECRET_KEY=your_liveblocks_secret_key
 ```
 
-ou can obtain your Liveblocks API secret key from your [Liveblocks Dashboard](https://liveblocks.io/dashboard). Select your project, open the **API keys** tab, and copy the **Secret key**.
+You can obtain your Liveblocks API secret key from your [Liveblocks Dashboard](https://liveblocks.io/dashboard). Select your project, open the **API keys** tab, and copy the **Secret key**.
 
 For more information, see the [Liveblocks authentication documentation](https://liveblocks.io/docs/api-reference/authentication).
 
