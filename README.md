@@ -58,71 +58,173 @@ Please produce three things in your `RESPONSE.md`:
 
 ## Part B: React Image Commenting (Coding Task)
 
-Build a React app that lets users add comments to an image on a canvas. This is inspired by design-tool commenting (think Figma) — you'll use [Liveblocks](https://liveblocks.io/docs) as the real-time collaboration layer.
 
-A starter repo is provided: [Liveblocks Canvas Comments Example](https://github.com/liveblocks/liveblocks/tree/main/examples/nextjs-comments-canvas). Clone it, run `npm install && npm run dev`, and build from there.
+# Part B: Image Commenting Canvas
 
-### Core Features
+A real-time collaborative image commenting application built with React, Next.js, TypeScript, and Liveblocks.
 
-1. **Image Comments**
-   - Allow the user to click anywhere on an image and add a comment anchored to that position
-   - Comment threads should flip between left/right alignment based on screen position — if a comment is too close to the right-hand boundary of the image, it should flip inwards
-   - Comment position should scale gracefully with zoom level, ensuring the original anchor position is maintained
+The application allows users to add comments directly to an image, discuss them through threaded replies, and collaborate with other users in real time. Users can also pan and zoom the canvas while keeping comments anchored to their original positions.
 
-2. **Canvas Interactions**
-   - Draggable image (pan)
-   - Zoom in/out controls
-   - Comments maintain position relative to the image during pan and zoom
+## Features
 
-### Optional Features
+### 1. Image Comments
+- Click anywhere on the image to place a comment.
+- Comments are anchored to the selected image coordinates.
+- Each comment supports threaded replies.
+- Comment panels automatically switch between left and right alignment to remain within the visible image area.
+- Existing comments can be edited.
 
-- Responsive design for different screen sizes
-- Comment editing functionality
+### 2. Canvas Interactions
+- Pan the canvas by dragging the image.
+- Zoom in and out using the on-screen controls.
+- Reset the canvas to its original position and zoom level.
+- Comment positions remain aligned with the image during panning and zooming.
+- Drag comment pins to reposition them on the image.
+- Updated comment positions persist and synchronize across connected users.
 
-### Examples
+### 3. Real-Time Collaboration
+- Liveblocks provides real-time comment and thread synchronization.
+- Multiple users can view and interact with the same image simultaneously.
+- New comments, replies, and comment position changes synchronize across browser sessions.
+- User identities are maintained using browser cookies.
 
-Use these as a design reference, but prioritise functionality over pixel-perfect replication.
+### 4. Responsive Design
+- The interface adapts to different screen sizes.
+- Image controls and comment interactions remain accessible on smaller screens.
+- The layout has been tested using mobile-sized browser emulation.
 
-![Comment input on image](assets/example-1.png)
+## Technology Stack
 
-![Comment pin on image](assets/example-2.png)
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework and application routing |
+| React | Component-based user interface |
+| TypeScript | Type safety and maintainability |
+| Liveblocks | Real-time collaboration and comment storage |
+| @liveblocks/react-ui | Comment threads, pins, and composers |
+| @dnd-kit/core | Draggable comment pins |
+| CSS | Layout, styling, and responsive design |
 
-![Comment thread expanded](assets/example-3.png)
+## Getting Started
 
-### UI/UX Guidelines
+### Prerequisites
 
-- Feel free to iterate on the design or incorporate additional libraries if you believe they enhance usability
-- You can use any icon library — no need to match specific icons
-- These are loose guidelines; improvise as you see fit
+- Node.js (LTS version recommended)
+- npm
+- A Liveblocks account and API secret key
 
-### Evaluation Criteria
+### 1. Clone the repository
 
-| Area | What we're looking for |
-|------|----------------------|
-| **Functionality** | Does the app work as expected? |
-| **Code Quality** | Is the code organised, clean, maintainable/testable, and following best practices? |
-| **State Management** | How efficiently is state managed across components? |
-| **Error Handling** | How does the app behave in unexpected scenarios? |
-| **UI/UX** | Thoughtfulness in user experience and design, even with freedom |
+Clone your GitHub repository:
 
----
+```bash
+git clone <your-repository-url>
+```
 
-## Time Expectation
+Navigate into the Part B project directory:
 
-- **Part A** (Written): ~60–90 minutes
-- **Part B** (Coding): ~4 hours maximum
+```bash
+cd product-engineer-case-study/part-b
+```
 
-There is no hard deadline — take the time you need to do it well. Focus on implementing as much as possible within the time frame. Don't stress about absolute completion.
+### 2. Install dependencies
 
----
+```bash
+npm install
+```
 
-## Submission
+### 3. Configure environment variables
 
-1. Clone this repository
-2. Write your Part A response in `RESPONSE.md`
-3. Build Part B in the repo (ensure the README provides setup instructions)
-4. Commit your changes in a new branch with clear, descriptive messages
-5. Push to your own GitHub repository
-6. Email us the link to your repository
+Create a `.env.local` file inside the `part-b` directory.
 
-Good luck!
+Add your Liveblocks secret key:
+
+```env
+LIVEBLOCKS_SECRET_KEY=your_liveblocks_secret_key
+```
+
+ou can obtain your Liveblocks API secret key from your [Liveblocks Dashboard](https://liveblocks.io/dashboard). Select your project, open the **API keys** tab, and copy the **Secret key**.
+
+For more information, see the [Liveblocks authentication documentation](https://liveblocks.io/docs/api-reference/authentication).
+
+
+**Important:** Keep `.env.local` private. Never commit your actual secret key to GitHub.
+
+The project also includes an `.env.example` file as a template:
+
+```env
+LIVEBLOCKS_SECRET_KEY=
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 5. Create a production build
+
+To verify the application and generate an optimized production build:
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```text
+part-b/
+├── public/
+│   └── example-1.png
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── liveblocks-auth/
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── CommentsCanvas.tsx
+│   │   ├── DraggableThread.tsx
+│   │   ├── Loading.tsx
+│   │   └── PlaceThreadButton.tsx
+│   ├── styles/
+│   │   └── globals.css
+│   └── hooks.ts
+├── .env.example
+├── liveblocks.config.ts
+├── package.json
+└── README.md
+```
+
+## Implementation Notes
+
+- **Comment positioning:** Comment locations are stored as normalized coordinates relative to the image dimensions. This allows pins to retain their positions when the image is resized or zoomed.
+- **Canvas transformations:** The image and comment pins share the same transformed container, ensuring that they move and scale together.
+- **Comment dragging:** Drag-and-drop interactions update the comment's stored coordinates and bring the repositioned pin to the foreground.
+- **Thread alignment:** Available screen space determines whether a comment thread opens to the left or right of its pin.
+- **Authentication:** A Liveblocks authentication endpoint creates user sessions. A browser cookie keeps the assigned user identity consistent across authentication requests.
+- **State management:** React state manages canvas zoom, pan offsets, and interaction states, while Liveblocks manages shared comments and thread data.
+
+## Verification
+
+The following functionality has been implemented and manually tested:
+
+- Adding comments to image positions.
+- Replying to existing comment threads.
+- Editing posted comments.
+- Dragging and repositioning comment pins.
+- Panning and zooming the image.
+- Maintaining comment positions during canvas transformations.
+- Synchronizing comments and position changes across two browser windows.
+- Preserving comments after refreshing the page.
+- Responsive layout using mobile-sized browser emulation.
+- Successful production build and TypeScript checks.
+
+## Original Starter Project
+
+This project was developed using the official [Liveblocks Next.js Canvas Comments Example](https://github.com/liveblocks/liveblocks/tree/main/examples/nextjs-comments-canvas).
+
+Liveblocks documentation: https://liveblocks.io/docs
+
+The original starter project and its attribution are acknowledged. Additional functionality and custom canvas interactions were implemented as part of this case study.
