@@ -3,10 +3,10 @@
 ## 1. Questions I Would Ask
 **Understanding the problem (most important)**
 
-1.How often does this happen, and can you share an example of a promotion sent back because an AI finding was ignored?
-2.What does skipping a finding mean: not opening it, or reviewing it but choosing not to act?
-3.What does actively reviewing a finding mean? Is acknowledging it enough, or must users take an action?
-4.Is the main priority reducing review rounds, improving auditability, or both?
+1. How often does this happen, and can you share an example of a promotion sent back because an AI finding was ignored?
+2. What does skipping a finding mean: not opening it, or reviewing it but choosing not to act?
+3. What does actively reviewing a finding mean? Is acknowledging it enough, or must users take an action?
+4. Is the main priority reducing review rounds, improving auditability, or both?
 
 **The findings themselves**
 
@@ -73,10 +73,10 @@ Ensure findings that matter are explicitly reviewed before submission, create a 
 ### Proposed behaviour (assumptions are labelled)
 
 **Finding responses**
-Open: The finding has not been addressed.
-Fixed: The issue has been resolved following re-evaluation.
-Accepted: The user agrees no change is needed.
-Dismissed: The user considers the finding incorrect or irrelevant and provides a reason.
+- Open: The finding has not been addressed.
+- Fixed: The issue has been resolved following re-evaluation.
+- Accepted: The user agrees no change is needed.
+- Dismissed: The user considers the finding incorrect or irrelevant and provides a reason.
 
 - **[A1]** All findings require an explicit response, but only findings at or above a configurable severity threshold block submission.
 - **[A2]** Dismissing a finding requires a reason selected from a predefined list, with an optional free-text note.
@@ -88,7 +88,7 @@ Dismissed: The user considers the finding incorrect or irrelevant and provides a
 **[A3]** If generation fails or times out, users can retry. An authorised user may override the restriction with a recorded justification, provided organisational compliance policy permits it.
 
 **Edits after findings**
-When a promotion is edited, affected findings must be re-evaluated against the latest promotion version.
+- When a promotion is edited, affected findings must be re-evaluated against the latest promotion version.
 If a finding no longer applies, it is marked Fixed.
 
 If a finding remains unchanged, its existing response is retained.
