@@ -118,11 +118,26 @@ There is no hard deadline — take the time you need to do it well. Focus on imp
 
 ## Submission
 
-1. Clone this repository
-2. Write your Part A response in `RESPONSE.md`
-3. Build Part B in the repo (ensure the README provides setup instructions)
-4. Commit your changes in a new branch with clear, descriptive messages
-5. Push to your own GitHub repository
-6. Email us the link to your repository
+This repository is public, so anything pushed to it or opened against it can be seen by other candidates. Please keep your work in a **private** repository on your own account.
+
+**Please don't:**
+
+- Fork this repository. GitHub doesn't allow a fork of a public repository to be made private.
+- Open a pull request against this repository.
+
+**Steps:**
+
+1. Create a new **private** repository on your own GitHub account (empty, with no README)
+2. Clone this repository and point it at your new repository:
+   ```bash
+   git clone https://github.com/adclear-ai/product-engineer-case-study.git
+   cd product-engineer-case-study
+   git remote set-url origin https://github.com/<your-username>/<your-repo>.git
+   ```
+3. Write your Part A response in `RESPONSE.md`
+4. Build Part B in the repo (ensure the README provides setup instructions)
+5. Commit your changes with clear, descriptive messages and push to your private repository
+6. Add `camwardy` and `parasdaryanani` as collaborators (Settings → Collaborators) so we can review it
+7. Email us the link to your repository
 
 Good luck!
