@@ -137,7 +137,7 @@ This repository is public, so anything pushed to it or opened against it can be 
 3. Write your Part A response in `RESPONSE.md`
 4. Build Part B in the repo (ensure the README provides setup instructions)
 5. Commit your changes with clear, descriptive messages and push to your private repository
-6. Add `camwardy` and `parasdaryanani` as collaborators (Settings → Collaborators) so we can review it
+6. Add `camwardy`, `JoelWolinsky25` and `james-adclear` as collaborators (Settings → Collaborators) so we can review it
 7. Email us the link to your repository
 
 Good luck!
