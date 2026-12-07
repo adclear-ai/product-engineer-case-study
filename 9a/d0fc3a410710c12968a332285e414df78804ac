@@ -1,0 +1,19 @@
+README.md
+  s_2a3661d5c6ba2e::t_39fa9368c00494 121-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9ad0fc3a410710c12968a332285e414df78804ac",
+  "prompts": {},
+  "sessions": {
+    "s_2a3661d5c6ba2e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_2a3661d5c6ba2e",
+        "model": "unknown"
+      },
+      "human_author": "Cam Ward <cam@adclear.ai>"
+    }
+  }
+}
